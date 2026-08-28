@@ -1,0 +1,21 @@
+# Environments
+.venv/
+.venv-1/
+venv/
+ENV/
+
+# Python Cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Databases
+backend/*.db
+*.db
+
+# System/IDE files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

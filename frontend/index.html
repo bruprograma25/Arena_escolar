@@ -1,0 +1,1285 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Arena Escolar</title>
+
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+</head>
+
+<body>
+
+
+<!-- =========================================================
+     LOGIN
+========================================================= -->
+
+<div
+    id="telaLogin"
+    class="login-container"
+>
+
+    <div class="login-card">
+
+        <div class="login-logo">
+            🏆
+        </div>
+
+        <h1>
+            Arena Escolar
+        </h1>
+
+        <p>
+            Gestão esportiva da sua escola
+        </p>
+
+
+        <form id="formLogin">
+
+            <label for="loginEmail">
+                E-mail
+            </label>
+
+            <input
+                type="email"
+                id="loginEmail"
+                placeholder="Digite seu e-mail"
+                required
+            >
+
+
+            <label for="loginSenha">
+                Senha
+            </label>
+
+            <input
+                type="password"
+                id="loginSenha"
+                placeholder="Digite sua senha"
+                required
+            >
+
+
+            <button
+                type="submit"
+                class="botao botao-full"
+            >
+                Entrar
+            </button>
+
+        </form>
+
+
+        <p class="login-cadastro">
+
+            Ainda não possui uma conta?
+
+            <button
+                type="button"
+                class="link-button"
+                onclick="mostrarCadastro()"
+            >
+                Criar conta
+            </button>
+
+        </p>
+
+
+        <div
+            id="mensagemLogin"
+            class="mensagem-form"
+        ></div>
+
+    </div>
+
+</div>
+
+
+<!-- =========================================================
+     CADASTRO
+========================================================= -->
+
+<div
+    id="telaCadastro"
+    class="login-container escondido"
+>
+
+    <div class="login-card">
+
+        <div class="login-logo">
+            🏆
+        </div>
+
+        <h1>
+            Criar conta
+        </h1>
+
+        <p>
+            Faça seu cadastro no Arena Escolar
+        </p>
+
+
+        <form id="formCadastro">
+
+            <label for="cadastroNome">
+                Nome
+            </label>
+
+            <input
+                type="text"
+                id="cadastroNome"
+                placeholder="Seu nome completo"
+                required
+            >
+
+
+            <label for="cadastroEmail">
+                E-mail
+            </label>
+
+            <input
+                type="email"
+                id="cadastroEmail"
+                placeholder="Seu e-mail"
+                required
+            >
+
+
+            <label for="cadastroSenha">
+                Senha
+            </label>
+
+            <input
+                type="password"
+                id="cadastroSenha"
+                placeholder="Mínimo de 6 caracteres"
+                required
+            >
+
+
+            <label for="cadastroConfirmarSenha">
+                Confirmar senha
+            </label>
+
+            <input
+                type="password"
+                id="cadastroConfirmarSenha"
+                placeholder="Digite novamente"
+                required
+            >
+
+
+            <button
+                type="submit"
+                class="botao botao-full"
+            >
+                Criar conta
+            </button>
+
+        </form>
+
+
+        <p class="login-cadastro">
+
+            Já possui uma conta?
+
+            <button
+                type="button"
+                class="link-button"
+                onclick="mostrarLogin()"
+            >
+                Voltar para login
+            </button>
+
+        </p>
+
+
+        <div
+            id="mensagemCadastro"
+            class="mensagem-form"
+        ></div>
+
+    </div>
+
+</div>
+
+
+<!-- =========================================================
+     SISTEMA
+========================================================= -->
+
+<div
+    id="sistema"
+    class="sistema escondido"
+>
+
+
+    <!-- =====================================================
+         SIDEBAR
+    ====================================================== -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+
+            <div class="logo-icone">
+                🏆
+            </div>
+
+            <h2>
+                Arena Escolar
+            </h2>
+
+            <p>
+                Gestão esportiva
+            </p>
+
+        </div>
+
+
+        <nav>
+
+            <button
+                class="menu-item ativo"
+                onclick="mostrarTela('inicio')"
+            >
+                🏠
+                <span>Início</span>
+            </button>
+
+
+            <button
+                class="menu-item"
+                onclick="mostrarTela('alunos')"
+            >
+                👨‍🎓
+                <span>Alunos</span>
+            </button>
+
+
+            <button
+                class="menu-item"
+                onclick="mostrarTela('times')"
+            >
+                ⚽
+                <span>Times</span>
+            </button>
+
+
+            <button
+                class="menu-item"
+                onclick="mostrarTela('campeonatos')"
+            >
+                🏆
+                <span>Campeonatos</span>
+            </button>
+
+
+            <button
+                class="menu-item"
+                onclick="mostrarTela('partidas')"
+            >
+                📅
+                <span>Partidas</span>
+            </button>
+
+
+            <button
+                class="menu-item"
+                onclick="mostrarTela('classificacao')"
+            >
+                📊
+                <span>Classificação</span>
+            </button>
+
+        </nav>
+
+
+        <div class="sidebar-usuario">
+
+            <div class="avatar">
+                👤
+            </div>
+
+            <div class="dados-usuario">
+
+                <strong id="nomeUsuario">
+                    Usuário
+                </strong>
+
+                <small id="emailUsuario">
+                    usuário@email.com
+                </small>
+
+            </div>
+
+            <button
+                class="botao-logout"
+                onclick="fazerLogout()"
+            >
+                🚪
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <div
+        id="overlayMenu"
+        class="overlay-menu"
+        onclick="fecharSidebar()"
+    ></div>
+
+
+    <!-- =====================================================
+         CONTEÚDO
+    ====================================================== -->
+
+    <main class="conteudo">
+
+
+        <header class="topo">
+
+            <div class="topo-esquerda">
+
+                <button
+                    class="botao-menu"
+                    onclick="alternarSidebar()"
+                    aria-label="Abrir menu"
+                >
+                    ☰
+                </button>
+
+
+                <div>
+
+                    <h1 id="tituloTela">
+                        Início
+                    </h1>
+
+                    <p id="subtituloTela">
+                        Bem-vindo ao Arena Escolar!
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="usuario">
+
+                👋 Olá,
+
+                <strong id="usuarioTopo">
+                    Usuário
+                </strong>
+
+            </div>
+
+        </header>
+
+
+        <!-- ==================================================
+             INÍCIO
+        =================================================== -->
+
+        <section
+            id="inicio"
+            class="tela ativa"
+        >
+
+            <div class="banner">
+
+                <h2>
+                    🏆 Bem-vindo ao Arena Escolar!
+                </h2>
+
+                <p>
+                    Organize alunos, times, campeonatos
+                    e partidas da sua escola em um só lugar.
+                </p>
+
+            </div>
+
+
+            <div class="cards">
+
+
+                <div class="card">
+
+                    <span>
+                        👨‍🎓
+                    </span>
+
+                    <h3 id="totalAlunos">
+                        0
+                    </h3>
+
+                    <p>
+                        Alunos cadastrados
+                    </p>
+
+                </div>
+
+
+                <div class="card">
+
+                    <span>
+                        ⚽
+                    </span>
+
+                    <h3 id="totalTimes">
+                        0
+                    </h3>
+
+                    <p>
+                        Times cadastrados
+                    </p>
+
+                </div>
+
+
+                <div class="card">
+
+                    <span>
+                        🏆
+                    </span>
+
+                    <h3 id="totalCampeonatos">
+                        0
+                    </h3>
+
+                    <p>
+                        Campeonatos
+                    </p>
+
+                </div>
+
+
+                <div class="card">
+
+                    <span>
+                        📅
+                    </span>
+
+                    <h3 id="totalPartidas">
+                        0
+                    </h3>
+
+                    <p>
+                        Partidas
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="painel">
+
+                <div class="titulo-painel">
+
+                    <div>
+
+                        <h2>
+                            📋 Resumo
+                        </h2>
+
+                        <p>
+                            Visão geral da sua plataforma esportiva.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="resumo-grid">
+
+                    <div class="resumo-item">
+
+                        <span>👨‍🎓</span>
+
+                        <div>
+                            <strong id="resumoAlunos">0</strong>
+                            <small>alunos cadastrados</small>
+                        </div>
+
+                    </div>
+
+
+                    <div class="resumo-item">
+
+                        <span>⚽</span>
+
+                        <div>
+                            <strong id="resumoTimes">0</strong>
+                            <small>times cadastrados</small>
+                        </div>
+
+                    </div>
+
+
+                    <div class="resumo-item">
+
+                        <span>🏆</span>
+
+                        <div>
+                            <strong id="resumoCampeonatos">0</strong>
+                            <small>campeonatos</small>
+                        </div>
+
+                    </div>
+
+
+                    <div class="resumo-item">
+
+                        <span>📅</span>
+
+                        <div>
+                            <strong id="resumoPartidas">0</strong>
+                            <small>partidas</small>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==================================================
+             ALUNOS
+        =================================================== -->
+
+        <section
+            id="alunos"
+            class="tela"
+        >
+
+            <div class="titulo-pagina">
+
+                <div>
+
+                    <h2>
+                        👨‍🎓 Alunos
+                    </h2>
+
+                    <p>
+                        Cadastre e gerencie os alunos.
+                    </p>
+
+                </div>
+
+
+                <button
+                    class="botao"
+                    onclick="abrirModalAluno()"
+                >
+                    + Novo aluno
+                </button>
+
+            </div>
+
+
+            <div class="painel">
+
+                <div class="barra-pesquisa">
+
+                    <input
+                        type="text"
+                        id="pesquisaAluno"
+                        placeholder="🔎 Pesquisar aluno..."
+                        oninput="filtrarAlunos()"
+                    >
+
+                </div>
+
+
+                <div id="listaAlunos">
+
+                    <div class="carregando">
+                        Carregando alunos...
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==================================================
+             TIMES
+        =================================================== -->
+
+        <section
+            id="times"
+            class="tela"
+        >
+
+            <div class="titulo-pagina">
+
+                <div>
+
+                    <h2>
+                        ⚽ Times
+                    </h2>
+
+                    <p>
+                        Gerencie as equipes esportivas.
+                    </p>
+
+                </div>
+
+
+                <button
+                    class="botao"
+                    onclick="abrirModalTime()"
+                >
+                    + Novo time
+                </button>
+
+            </div>
+
+
+            <div class="painel">
+
+                <div class="barra-pesquisa">
+
+                    <input
+                        type="text"
+                        id="pesquisaTime"
+                        placeholder="🔎 Pesquisar time..."
+                        oninput="filtrarTimes()"
+                    >
+
+                </div>
+
+
+                <div id="listaTimes">
+
+                    <div class="carregando">
+                        Carregando times...
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==================================================
+             CAMPEONATOS
+        =================================================== -->
+
+        <section
+            id="campeonatos"
+            class="tela"
+        >
+
+            <div class="titulo-pagina">
+
+                <div>
+
+                    <h2>
+                        🏆 Campeonatos
+                    </h2>
+
+                    <p>
+                        Organize os campeonatos da escola.
+                    </p>
+
+                </div>
+
+
+                <button
+                    class="botao"
+                    onclick="abrirModalCampeonato()"
+                >
+                    + Novo campeonato
+                </button>
+
+            </div>
+
+
+            <div class="painel">
+
+                <div id="listaCampeonatos">
+
+                    <div class="carregando">
+                        Carregando campeonatos...
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==================================================
+             PARTIDAS
+        =================================================== -->
+
+        <section
+            id="partidas"
+            class="tela"
+        >
+
+            <div class="titulo-pagina">
+
+                <div>
+
+                    <h2>
+                        📅 Partidas
+                    </h2>
+
+                    <p>
+                        Agende e acompanhe os jogos.
+                    </p>
+
+                </div>
+
+
+                <button
+                    class="botao"
+                    onclick="abrirModalPartida()"
+                >
+                    + Nova partida
+                </button>
+
+            </div>
+
+
+            <div class="painel">
+
+                <div id="listaPartidas">
+
+                    <div class="carregando">
+                        Carregando partidas...
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==================================================
+             CLASSIFICAÇÃO
+        =================================================== -->
+
+        <section
+            id="classificacao"
+            class="tela"
+        >
+
+            <div class="titulo-pagina">
+
+                <div>
+
+                    <h2>
+                        📊 Classificação
+                    </h2>
+
+                    <p>
+                        Ranking atualizado automaticamente.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="painel tabela-container">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Pos.</th>
+                            <th>Time</th>
+                            <th>Esporte</th>
+                            <th>Pts</th>
+                            <th>J</th>
+                            <th>V</th>
+                            <th>E</th>
+                            <th>D</th>
+                            <th>GP</th>
+                            <th>GC</th>
+                            <th>SG</th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody
+                        id="tabelaClassificacao"
+                    ></tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- =========================================================
+     MODAL ALUNO
+========================================================= -->
+
+<div
+    id="modalAluno"
+    class="modal"
+>
+
+    <div class="modal-conteudo">
+
+        <div class="modal-header">
+
+            <h2>
+                👨‍🎓 Novo aluno
+            </h2>
+
+            <button
+                class="fechar-modal"
+                onclick="fecharModal('modalAluno')"
+            >
+                ×
+            </button>
+
+        </div>
+
+
+        <form id="formAluno">
+
+            <input
+                type="hidden"
+                id="idAluno"
+            >
+
+
+            <label>
+                Nome
+            </label>
+
+            <input
+                type="text"
+                id="nomeAluno"
+                placeholder="Nome completo"
+                required
+            >
+
+
+            <label>
+                Turma
+            </label>
+
+            <input
+                type="text"
+                id="turmaAluno"
+                placeholder="Ex.: 3º C"
+                required
+            >
+
+
+            <div class="botoes">
+
+                <button
+                    type="button"
+                    class="cancelar"
+                    onclick="fecharModal('modalAluno')"
+                >
+                    Cancelar
+                </button>
+
+                <button
+                    type="submit"
+                    class="botao"
+                >
+                    Salvar
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- =========================================================
+     MODAL TIME
+========================================================= -->
+
+<div
+    id="modalTime"
+    class="modal"
+>
+
+    <div class="modal-conteudo">
+
+        <div class="modal-header">
+
+            <h2>
+                ⚽ Novo time
+            </h2>
+
+            <button
+                class="fechar-modal"
+                onclick="fecharModal('modalTime')"
+            >
+                ×
+            </button>
+
+        </div>
+
+
+        <form id="formTime">
+
+            <input
+                type="hidden"
+                id="idTime"
+            >
+
+
+            <label>
+                Nome
+            </label>
+
+            <input
+                type="text"
+                id="nomeTime"
+                placeholder="Nome da equipe"
+                required
+            >
+
+
+            <label>
+                Esporte
+            </label>
+
+            <select
+                id="esporteTime"
+                required
+            >
+
+                <option value="">
+                    Selecione
+                </option>
+
+                <option value="Futebol">
+                    ⚽ Futebol
+                </option>
+
+                <option value="Futsal">
+                    ⚽ Futsal
+                </option>
+
+                <option value="Vôlei">
+                    🏐 Vôlei
+                </option>
+
+                <option value="Basquete">
+                    🏀 Basquete
+                </option>
+
+                <option value="Handebol">
+                    🤾 Handebol
+                </option>
+
+            </select>
+
+
+            <div class="botoes">
+
+                <button
+                    type="button"
+                    class="cancelar"
+                    onclick="fecharModal('modalTime')"
+                >
+                    Cancelar
+                </button>
+
+                <button
+                    type="submit"
+                    class="botao"
+                >
+                    Salvar
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- =========================================================
+     MODAL CAMPEONATO
+========================================================= -->
+
+<div
+    id="modalCampeonato"
+    class="modal"
+>
+
+    <div class="modal-conteudo">
+
+        <div class="modal-header">
+
+            <h2>
+                🏆 Novo campeonato
+            </h2>
+
+            <button
+                class="fechar-modal"
+                onclick="fecharModal('modalCampeonato')"
+            >
+                ×
+            </button>
+
+        </div>
+
+
+        <form id="formCampeonato">
+
+            <input
+                type="hidden"
+                id="idCampeonato"
+            >
+
+
+            <label>
+                Nome
+            </label>
+
+            <input
+                type="text"
+                id="nomeCampeonato"
+                placeholder="Ex.: Interclasse 2026"
+                required
+            >
+
+
+            <label>
+                Esporte
+            </label>
+
+            <select
+                id="esporteCampeonato"
+                required
+            >
+
+                <option value="">
+                    Selecione
+                </option>
+
+                <option value="Futebol">
+                    ⚽ Futebol
+                </option>
+
+                <option value="Futsal">
+                    ⚽ Futsal
+                </option>
+
+                <option value="Vôlei">
+                    🏐 Vôlei
+                </option>
+
+                <option value="Basquete">
+                    🏀 Basquete
+                </option>
+
+                <option value="Handebol">
+                    🤾 Handebol
+                </option>
+
+            </select>
+
+
+            <label>
+                Status
+            </label>
+
+            <select
+                id="statusCampeonato"
+            >
+
+                <option value="Inscrições abertas">
+                    Inscrições abertas
+                </option>
+
+                <option value="Em andamento">
+                    Em andamento
+                </option>
+
+                <option value="Finalizado">
+                    Finalizado
+                </option>
+
+            </select>
+
+
+            <div class="botoes">
+
+                <button
+                    type="button"
+                    class="cancelar"
+                    onclick="fecharModal('modalCampeonato')"
+                >
+                    Cancelar
+                </button>
+
+                <button
+                    type="submit"
+                    class="botao"
+                >
+                    Salvar
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- =========================================================
+     MODAL PARTIDA
+========================================================= -->
+
+<div
+    id="modalPartida"
+    class="modal"
+>
+
+    <div class="modal-conteudo">
+
+        <div class="modal-header">
+
+            <h2>
+                📅 Nova partida
+            </h2>
+
+            <button
+                class="fechar-modal"
+                onclick="fecharModal('modalPartida')"
+            >
+                ×
+            </button>
+
+        </div>
+
+
+        <form id="formPartida">
+
+            <input
+                type="hidden"
+                id="idPartida"
+            >
+
+
+            <label>
+                Time 1
+            </label>
+
+            <select
+                id="timeCasa"
+                required
+            ></select>
+
+
+            <label>
+                Time 2
+            </label>
+
+            <select
+                id="timeFora"
+                required
+            ></select>
+
+
+            <label>
+                Data
+            </label>
+
+            <input
+                type="date"
+                id="dataPartida"
+                required
+            >
+
+
+            <label>
+                Horário
+            </label>
+
+            <input
+                type="time"
+                id="horarioPartida"
+            >
+
+
+            <div class="botoes">
+
+                <button
+                    type="button"
+                    class="cancelar"
+                    onclick="fecharModal('modalPartida')"
+                >
+                    Cancelar
+                </button>
+
+                <button
+                    type="submit"
+                    class="botao"
+                >
+                    Salvar
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- =========================================================
+     SCRIPT
+========================================================= -->
+
+<script src="script.js"></script>
+
+</body>
+</html>
